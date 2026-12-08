@@ -4,6 +4,12 @@ Um pequeno script em Python para automatizar o salvamento de replays no **OBS St
 
 > **Tipo de projeto:** este é um projeto de teste e aprendizado, desenvolvido para praticar Python, divisão de responsabilidades entre módulos, manipulação de arquivos, integração com o OBS Studio e criação de notificações simples no Windows. Não é um plugin oficial do OBS nem uma ferramenta pronta para uso em produção.
 
+## Motivação
+
+Este projeto foi criado para facilitar a captura e a organização de momentos interessantes durante partidas de jogos. A ideia é usar o Replay Buffer do OBS Studio para salvar os últimos instantes da gameplay e, em seguida, automatizar a organização do vídeo: o script tenta identificar o título da janela do jogo, utiliza essa informação no nome do arquivo e acrescenta a data e a hora em que o replay foi salvo.
+
+Assim, fica mais fácil reconhecer de qual jogo é cada clipe e localizar posteriormente os momentos que foram gravados, sem precisar renomear cada vídeo manualmente. O aviso sonoro e o popup servem para confirmar que o replay foi processado
+
 ## Funcionalidades
 
 - Detecta o evento de replay salvo pelo OBS.
@@ -18,7 +24,7 @@ Um pequeno script em Python para automatizar o salvamento de replays no **OBS St
 Exemplo de nome gerado:
 
 ```text
-cyberpunk-2077-2026-12-08_17-45-32.mp4
+arquivo-teste-2077-2026-12-08_17-45-32.mp4
 ```
 
 O nome exato depende do título da janela capturado pelo Windows e do formato de data e hora definido em `janela.py`.
@@ -94,17 +100,9 @@ C:\Users\SeuUsuario\AppData\Local\Programs\Python\Python312
 
 Use o caminho real exibido no seu computador. A versão selecionada também precisa ser compatível com a versão do OBS instalada.
 
-### 2. Confira se o Tkinter está disponível
-
-No Prompt de Comando, execute:
-
-```bat
-py -3.12 -m tkinter
-```
-
 Se o Tkinter estiver instalado corretamente, uma pequena janela de teste será aberta. Feche essa janela depois da verificação.
 
-### 3. Informe o Python ao OBS
+### 2. Informe o Python ao OBS
 
 1. Abra o OBS Studio.
 2. Acesse **Ferramentas (Tools) → Scripts**.
@@ -112,7 +110,7 @@ Se o Tkinter estiver instalado corretamente, uma pequena janela de teste será a
 4. No campo **Python Install Path**, informe a pasta da instalação do Python compatível com a arquitetura do OBS.
 5. Confira se o OBS reconheceu/carregou o Python. Caso não reconheça, verifique a versão, a arquitetura e o caminho informado.
 
-### 4. Adicione o script principal
+### 3. Adicione o script principal
 
 1. Na janela **Scripts**, volte para a aba de scripts.
 2. Clique no botão **+**.
@@ -121,7 +119,7 @@ Se o Tkinter estiver instalado corretamente, uma pequena janela de teste será a
 
 Não adicione `janela.py` nem `notificacao.py` separadamente. Eles precisam permanecer na mesma pasta de `main.py` para que os imports funcionem.
 
-### 5. Configure e inicie o Replay Buffer
+### 4. Configure e inicie o Replay Buffer
 
 1. Nas configurações do OBS, abra a seção **Saída (Output)** e localize as opções do **Replay Buffer**.
 2. Ative o Replay Buffer e configure a duração desejada do replay e a pasta de gravação, conforme sua preferência.
@@ -131,26 +129,7 @@ Não adicione `janela.py` nem `notificacao.py` separadamente. Eles precisam perm
 
 Com o Replay Buffer iniciado, pressione a tecla de salvar replay. Quando o OBS emitir o evento de replay salvo, o script tentará renomear o arquivo e mostrar a notificação.
 
-## Como conferir se funcionou
-
-Abra o log do OBS e procure mensagens semelhantes a estas:
-
-```text
-Script de replay carregado!
-Título original: Cyberpunk 2077
-Nome formatado: cyberpunk-2077-2026-12-08_17-45-32
-Replay renomeado: C:/Users/SeuUsuario/Videos/...
-```
-
 O arquivo renomeado deve permanecer na mesma pasta em que o OBS salvou o replay originalmente. A extensão do vídeo é preservada.
-
-## Observações e limitações conhecidas
-
-- **A janela capturada pode ser a do OBS, e não a do jogo.** A função `GetForegroundWindow()` retorna a janela que está em primeiro plano no momento em que é chamada. Como o script consulta essa informação quando processa o evento do OBS, o título capturado pode ser o do próprio OBS. Isso depende do foco da janela e do momento em que o evento é processado.
-- **A notificação é uma janela Tkinter simples.** O comportamento do popup pode variar conforme o ambiente Python/Windows. O script inicia a notificação separadamente para evitar bloquear o processamento do evento principal do OBS.
-- **O script depende do caminho do último replay informado pelo OBS.** Se o arquivo não existir ou ainda não estiver acessível, a renomeação não será realizada e uma mensagem de aviso/erro aparecerá no log.
-- **Evite editar os arquivos enquanto o OBS estiver usando uma versão antiga deles.** Depois de alterar o código, recarregue o script na janela Scripts do OBS. Se necessário, remova e adicione novamente o `main.py` ou reinicie o OBS.
-- Este projeto foi desenvolvido para aprendizado e uso pessoal. Faça testes com replays curtos antes de depender dele para gravações importantes.
 
 ## Tecnologias e conceitos praticados
 
