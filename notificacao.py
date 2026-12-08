@@ -1,0 +1,34 @@
+import tkinter as tk
+
+#Criar tela
+def mostra_popup(arquivo):
+
+    janela = tk.Tk()
+    janela.title("OBS Studio")
+    janela.geometry("300x90")
+    janela.resizable(False, False)
+    janela.attributes("-topmost", True)
+
+    tk.Label(
+        janela,
+        text="Replay salvo com sucesso!",
+        font=("Arial", 11, "bold")
+    ).pack(pady=(15, 2))
+
+    tk.Label(
+        janela,
+        text="Nome do arquivo:",
+        font=("Arial", 10)
+    ).pack()
+
+    tk.Label(
+        janela,
+        text=arquivo,
+        font=("Arial", 10)
+    ).pack()
+
+    #Janela se some apois 1,5 segundos
+    janela.after(1500, janela.destroy)
+    janela.mainloop()
+        
+mostra_popup("arquivo_teste")
