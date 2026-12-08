@@ -1,7 +1,8 @@
 import tkinter as tk
+import winsound
 
 #Criar tela
-def mostra_popup(arquivo):
+def mostrar_popup(arquivo):
 
     janela = tk.Tk()
     janela.title("OBS Studio")
@@ -31,4 +32,17 @@ def mostra_popup(arquivo):
     janela.after(1500, janela.destroy)
     janela.mainloop()
         
-mostra_popup("arquivo_teste")
+
+#Disparar notificação
+def notificar(arquivo):
+
+    #Dispara som, caso falhe, pula
+    try:
+        winsound.Beep(1000,300)
+    except Exception:
+        pass
+
+    #Chama função de aviso
+    mostrar_popup(arquivo)
+    
+    
