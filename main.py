@@ -34,7 +34,7 @@ def salvar_replay():
         # Coleta o título original
         titulo = janela.coleta_nome_janela_ativa()
 
-       nome_arquivo = janela.formatar_nome_janela(titulo)
+        nome_arquivo = janela.formatar_nome_janela(titulo)
 
         # Monta o caminho de destino
         pasta = os.path.dirname(caminho)
