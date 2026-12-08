@@ -1,7 +1,7 @@
 import ctypes
+from datetime import datetime
 
 
-# Formata o nome da janela
 def formatar_nome_janela(texto):
     caracteres_invalidos = ['<', '>', ':', '"', '/', '\\', '|', '?', '*']
 
@@ -10,17 +10,16 @@ def formatar_nome_janela(texto):
 
     texto = texto.strip().replace(" ", "-").lower()
 
-    # Evita hífens duplicados
-    while "--" in texto:
-        texto = texto.replace("--", "-")
+    # Formata data e horário
+    data_hora = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-    return texto.strip(" .-") or "replay"
+    return f"{texto}-{data_hora}"
 
 
-# Coleta somente o título original da janela ativa
 def coleta_nome_janela_ativa():
     user32 = ctypes.windll.user32
 
+    #Coleta Informação de qual tela esta ativa no momento
     tela = user32.GetForegroundWindow()
     tamanho = user32.GetWindowTextLengthW(tela)
     texto = ctypes.create_unicode_buffer(tamanho + 1)
